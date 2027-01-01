@@ -1,0 +1,1 @@
+# odoo_email_notification_builder
