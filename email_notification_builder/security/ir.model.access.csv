@@ -1,5 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_email_template_native_builder_poc_system,email.template.native.builder.poc system,model_email_template_native_builder_poc,base.group_system,1,1,1,1
-access_builder_draft_system,Email design draft,model_email_template_builder_draft,base.group_system,1,1,1,1
-access_builder_version_system,Email design history,model_email_template_builder_version,base.group_system,1,0,1,0
-access_builder_preview_system,Email design preview,model_email_template_builder_preview,base.group_system,1,0,1,0
