@@ -1,4 +1,4 @@
-"""Conservative M02 conversion and publication checks (no ORM dependency)."""
+"""Conservative conversion and publication checks (no ORM dependency)."""
 import ast
 import hashlib
 import json
@@ -104,13 +104,13 @@ def validate_candidate(source, arch, candidate, *, publish=False):
     arch_fields, arch_complex = directives(arch)
     candidate_fields, candidate_complex = directives(candidate)
     if arch_complex or candidate_complex:
-        raise ValueError("Complex QWeb is not supported for publication or preview in M02.")
+        raise ValueError("Complex QWeb is not supported for publication or preview in this version.")
     if arch_fields != candidate_fields:
         raise ValueError("Dynamic fields differ between editable and generated HTML.")
     if publish:
         original_fields, original_complex = directives(source)
         if original_complex:
-            raise ValueError("The source contains complex QWeb. Publication is blocked in M02.")
+            raise ValueError("The source contains complex QWeb. Publication is blocked in this version.")
         if original_fields - candidate_fields:
             raise ValueError("The design is missing one or more original dynamic fields.")
 
@@ -130,7 +130,7 @@ def validate_record_fields(candidate, record):
     """
     fields, complex_qweb = directives(candidate)
     if complex_qweb:
-        raise ValueError("Complex QWeb is not supported for publication or preview in M02.")
+        raise ValueError("Complex QWeb is not supported for publication or preview in this version.")
     for attrs in fields:
         expression = attrs[0][1]
         path = expression_field_path(expression)
@@ -142,7 +142,7 @@ def validate_record_fields(candidate, record):
             if field is None:
                 raise ValueError(f"Unknown dynamic field: {current._name}.{name}")
             current.check_access("read")
-            current.check_field_access_rights("read", [name])
+            current.check_field_access(field, "read")
             if index == len(path) - 1:
                 if field.type not in SCALAR_FIELD_TYPES:
                     raise ValueError(f"Unsupported dynamic field type: {current._name}.{name}")

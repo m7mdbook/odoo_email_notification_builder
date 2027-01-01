@@ -5,12 +5,16 @@
                 <img src="icon.png" alt="Email Notification Builder icon" width="64" height="64" class="mr-3"/>
                 <div>
                     <h1 class="h3 mb-1" style="color:#ffffff;font-weight:700;">Email Notification Builder</h1>
-                    <p class="mb-0" style="color:#e7dae5;">Odoo 19 &nbsp;|&nbsp; By m7mdbook</p>
+                    <p class="mb-0" style="color:#e7dae5;">Odoo 20 &nbsp;|&nbsp; By m7mdbook</p>
                 </div>
             </div>
             <h2 class="display-4 mb-3" style="color:#ffffff;font-weight:700;">Design system emails visually.</h2>
             <p class="lead mb-0" style="color:#f1e6ee;">Bring the native Email Marketing design experience to your transactional email templates. Build branded notifications, preview real record values, and apply changes only when you are ready.</p>
         </div>
+    </section>
+
+    <section class="my-4 rounded p-3" style="background-color:#fff5db;color:#604b15;">
+        <p class="mb-0"><strong>Odoo 20 release candidate:</strong> screenshots below are from the Odoo 19 demonstration. Runtime verification on Odoo 20 is pending.</p>
     </section>
 
     <section class="my-5">
@@ -19,7 +23,7 @@
         <div class="border rounded p-2 p-md-3" style="background-color:#f6f3f6;">
             <img class="img-fluid rounded w-100" src="editor.png" alt="Native drag-and-drop editor showing a payment confirmation design and the Blocks and Style sidebar"/>
         </div>
-        <p class="small text-muted mt-2">Actual application screenshot — sample payment notification and demonstration data.</p>
+        <p class="small text-muted mt-2">Odoo 19 demonstration screenshot — sample payment notification and demonstration data.</p>
     </section>
 
     <section class="my-5">
@@ -34,13 +38,13 @@
             <div class="col-md-6 mb-3">
                 <div class="border rounded h-100 p-4" style="background-color:#faf8fa;">
                     <h3 class="h5" style="color:#67465e;font-weight:700;">Edit or start from scratch</h3>
-                    <p class="mb-0">Import the existing email body into a draft, or start a new design using the native theme gallery.</p>
+                    <p class="mb-0">Import the existing email body into a draft, or start a new design using the native built-in theme gallery (marketing template records are excluded).</p>
                 </div>
             </div>
             <div class="col-md-6 mb-3">
                 <div class="border rounded h-100 p-4" style="background-color:#faf8fa;">
                     <h3 class="h5" style="color:#67465e;font-weight:700;">Independent design drafts</h3>
-                    <p class="mb-0">Save a design separately from the live template. Reopen it from the Design Drafts smart button, or discard an unwanted draft.</p>
+                    <p class="mb-0">Save a design separately from the live template. Reopen it from the Design Drafts smart button, or discard/delete an unpublished design without history.</p>
                 </div>
             </div>
             <div class="col-md-6 mb-3">
@@ -93,7 +97,7 @@
         <div class="border rounded p-2 p-md-3" style="background-color:#f6f3f6;">
             <img class="img-fluid rounded w-100" src="applied_template.png" alt="Original Odoo email template showing the applied branded payment design and Design Drafts smart button"/>
         </div>
-        <p class="small text-muted mt-2">Actual application screenshot — a design applied to a demonstration email template.</p>
+        <p class="small text-muted mt-2">Odoo 19 demonstration screenshot — a design applied to a demonstration email template.</p>
     </section>
 
     <section class="my-5">
@@ -102,7 +106,7 @@
         <div class="border rounded p-2 p-md-3" style="background-color:#f6f3f6;">
             <img class="img-fluid rounded w-100" src="version_history.png" alt="Applied design showing the version history tab, apply event and restore previous body action"/>
         </div>
-        <p class="small text-muted mt-2">Actual application screenshot — version history for a demonstration design.</p>
+        <p class="small text-muted mt-2">Odoo 19 demonstration screenshot — version history for a demonstration design.</p>
     </section>
 
     <section class="my-5">
@@ -110,20 +114,20 @@
         <div class="table-responsive">
             <table class="table table-bordered mb-3">
                 <tbody>
-                    <tr><th scope="row">Odoo version</th><td>19.0</td></tr>
-                    <tr><th scope="row">Edition</th><td>Community development environment tested; validate your specific Enterprise environment before use.</td></tr>
+                    <tr><th scope="row">Odoo version</th><td>20.0</td></tr>
+                    <tr><th scope="row">Edition</th><td>Target: Odoo 20 Community and Enterprise installations supporting custom add-ons. Runtime acceptance pending.</td></tr>
                     <tr><th scope="row">Dependencies</th><td>Mail and Email Marketing (mail, mass_mailing)</td></tr>
                     <tr><th scope="row">Technical module</th><td>email_notification_builder</td></tr>
                     <tr><th scope="row">License</th><td>LGPL-3</td></tr>
                 </tbody>
             </table>
         </div>
-        <p>Install the module on an Odoo 19 environment that supports custom add-ons. Enable developer mode and navigate to <strong>Settings &raquo; Technical &raquo; Email Templates</strong>. Use an authorized user with the required Settings, Email Marketing and Mail Template Editor access.</p>
+        <p>Install the module on an Odoo 20 environment that supports custom add-ons. Enable developer mode and navigate to <strong>Settings &raquo; Technical &raquo; Email Templates</strong>. Use an authorized user with the required Settings, Email Marketing and Mail Template Editor access.</p>
         <div class="border rounded p-4 mb-4" style="background-color:#faf8fa;">
             <h3 class="h5" style="color:#67465e;font-weight:700;">Current scope and limitations</h3>
             <ul class="mb-0">
-                <li>This is a development candidate for Odoo 19. Validate it on a test database before production use.</li>
-                <li>Design and Apply target the base-language body (English US). This is not a multilingual template editor.</li>
+                <li>This is the Odoo 20 release candidate. The screenshots illustrate the previously tested Odoo 19 workflow; Odoo 20 runtime and browser acceptance must be completed before production use.</li>
+                <li>Design and Apply target the base-language body (English US). Explicit other-language translations are protected; this is not a multilingual template editor.</li>
                 <li>Publication of complex QWeb expressions is blocked. Supported simple dynamic fields must render successfully, and required original fields must be preserved.</li>
                 <li>Marketing-only unsubscribe links, tracking elements and visibility rules must be removed before applying. The standard sending engine remains unchanged.</li>
                 <li>Preview does not deliver an email. Test actual delivery and layout in your target mail clients before going live.</li>
@@ -137,3 +141,4 @@
         <a href="mailto:m7mdbook@gmail.com" class="btn btn-light" style="color:#39283e;font-weight:700;">m7mdbook@gmail.com</a>
     </section>
 </div>
+

@@ -25,8 +25,8 @@
                         <page string="Design" name="design">
                             <div class="position-relative">
                                 <field name="body_arch"
-                                       class="o_mail_body_mailing"
-                                       widget="mass_mailing_html"
+                                       class="o_mail_body_mailing o_field_mass_mailing_html"
+                                       widget="system_email_builder_html"
                                        options="{'inline_field': 'body_html', 'dynamic_placeholder': True, 'dynamic_placeholder_model_reference_field': 'mailing_model_real', 'filterTemplates': True}"/>
                                 <field name="body_html" invisible="1" required="body_arch"/>
                             </div>

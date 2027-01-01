@@ -10,7 +10,7 @@ class NativeBuilderPoc(models.TransientModel):
         "mail.template", required=True, readonly=True, ondelete="cascade"
     )
 
-    # Exact record field names read by the native 19.0 mass_mailing widget.
+    # Exact record field names read by the native 20.0 mass_mailing widget.
     mailing_model_id = fields.Many2one(
         related="template_id.model_id", readonly=True, compute_sudo=False
     )

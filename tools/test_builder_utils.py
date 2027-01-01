@@ -57,7 +57,7 @@ class TestBuilderUtils(unittest.TestCase):
         bu.validate_candidate("", value, value, publish=True)
 
     def test_required_ir_model_relation_uses_cascade(self):
-        """Odoo 19 prohibits restrict for Many2one relations to ir.model."""
+        """Odoo 20 prohibits restrict for Many2one relations to ir.model."""
         source = path.with_name("native_builder.py").read_text(encoding="utf-8")
         tree = ast.parse(source)
         draft = next(node for node in tree.body if isinstance(node, ast.ClassDef)
@@ -81,7 +81,7 @@ class TestBuilderUtils(unittest.TestCase):
         class Record:
             def __init__(self, model, fields, values=None):
                 self._name = model
-                self._fields = {k: SimpleNamespace(type=v) for k, v in fields.items()}
+                self._fields = {k: SimpleNamespace(name=k, type=v) for k, v in fields.items()}
                 self.values = values or {}
                 self.env = object()
                 self.access = []
@@ -89,8 +89,13 @@ class TestBuilderUtils(unittest.TestCase):
             def check_access(self, operation):
                 self.access.append(operation)
 
-            def check_field_access_rights(self, operation, names):
-                self.access.extend(names)
+            def check_field_access(self, field, operation):
+                self.assert_access_operation(operation)
+                self.access.append(field.name)
+
+            @staticmethod
+            def assert_access_operation(operation):
+                assert operation == "read"
 
             def __getitem__(self, name):
                 return self.values[name]

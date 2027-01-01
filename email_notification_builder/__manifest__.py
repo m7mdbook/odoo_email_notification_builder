@@ -1,7 +1,8 @@
 {
     "name": "Email Notification Builder",
     "summary": "Design system email templates with native drag-and-drop blocks, drafts, record previews and version history",
-    "version": "19.0.0.2.9",
+    "version": "20.0.1.0.0",
+    "description": "Compose system email notifications with the native visual editor, isolated drafts, guarded previews and version history.",
     "author": "m7mdbook",
     "website": "https://www.m7mdbook.com",
     "support": "m7mdbook@gmail.com",
@@ -17,6 +18,9 @@
         "views/mail_template_views.xml",
     ],
     "assets": {
+        "web.assets_unit_tests": [
+            "email_notification_builder/static/tests/system_email_html.test.js",
+        ],
         "web.assets_backend": [
             "email_notification_builder/static/src/js/system_email_html.js",
             "email_notification_builder/static/src/css/native_builder.css",

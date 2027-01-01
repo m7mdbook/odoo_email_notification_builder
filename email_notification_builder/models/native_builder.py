@@ -18,7 +18,11 @@ def require_editor(env):
 
 
 def snapshot(template):
-    return template._fields["body_html"]._get_stored_translations(template) or {}
+    # Odoo 20 exposes the record-level API and returns StoredTranslations,
+    # which has implicit language fallback. Copy real stored entries to a plain
+    # dict so equality, JSON persistence and restoration use exact snapshots.
+    translations = template._get_stored_translations("body_html")
+    return dict(translations or {})
 
 
 def lock(record):

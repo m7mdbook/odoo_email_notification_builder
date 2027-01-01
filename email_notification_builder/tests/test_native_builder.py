@@ -234,3 +234,63 @@ class TestNativeBuilder(TransactionCase):
             draft.with_user(other).unlink()
         self.assertTrue(draft.exists())
         self.assertEqual(self.template.builder_draft_count, 1)
+
+
+    def test_20_snapshot_is_exact_plain_dict_preserving_explicit_language(self):
+        self.env["res.lang"]._activate_lang("fr_FR")
+        translated = '<p>Bonjour <t t-out="object.name"/></p>'
+        self.template.with_context(lang="fr_FR").write({"body_html": translated})
+        original = snapshot(self.template)
+        self.assertIs(type(original), dict)
+        self.assertIn("fr_FR", original)
+        self.assertEqual(original["fr_FR"], self.template.with_context(lang="fr_FR").body_html)
+        self.assertNotIn("nonexistent", original)
+
+        draft = self._draft()
+        self._fill(draft)
+        draft.action_preview()
+        draft.action_apply()
+        applied = snapshot(self.template)
+        self.assertEqual(applied["fr_FR"], original["fr_FR"])
+        self.assertNotEqual(applied["en_US"], original["en_US"])
+
+        draft.action_restore_previous_body()
+        self.assertEqual(snapshot(self.template), original)
+
+    def test_preview_and_apply_do_not_enqueue_mail(self):
+        mail_model = self.env["mail.mail"].sudo()
+        before = mail_model.search_count([])
+        draft = self._draft()
+        self._fill(draft)
+        draft.action_preview()
+        self.assertEqual(mail_model.search_count([]), before)
+        draft.action_apply()
+        self.assertEqual(mail_model.search_count([]), before)
+        draft.action_restore_previous_body()
+        self.assertEqual(mail_model.search_count([]), before)
+
+    def test_stale_template_cannot_apply_after_preview(self):
+        draft = self._draft()
+        self._fill(draft)
+        draft.action_preview()
+        self.template.write({"body_html": "<p>Changed externally</p>"})
+        current = snapshot(self.template)
+        with self.assertRaises(UserError):
+            draft.action_apply()
+        self.assertEqual(snapshot(self.template), current)
+        self.assertEqual(draft.state, "draft")
+        self.assertFalse(draft.version_ids)
+
+    def test_history_cannot_be_modified_by_rpc(self):
+        draft = self._draft()
+        self._fill(draft)
+        draft.action_preview()
+        draft.action_apply()
+        version = draft.version_ids
+        with self.assertRaises(AccessError):
+            version.write({"kind": "restore"})
+        with self.assertRaises(AccessError):
+            version.unlink()
+        with self.assertRaises(AccessError):
+            version.create({"draft_id": draft.id, "kind": "restore"})
+        self.assertEqual(version.kind, "apply")
