@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="native_builder_poc_form" model="ir.ui.view">
+        <field name="name">email.template.native.builder.poc.form</field>
+        <field name="model">email.template.native.builder.poc</field>
+        <field name="arch" type="xml">
+            <form string="Native Email Builder (PoC)" class="o_mass_mailing_mailing_form">
+                <header>
+                    <button name="action_check_generated_html"
+                            string="Check generated HTML"
+                            type="object"
+                            class="btn-primary"
+                            invisible="not body_arch or not body_html"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="status">
+                        Isolated development draft. The source template is not modified.
+                    </div>
+                    <group>
+                        <field name="template_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="mailing_model_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="mailing_model_real" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Design" name="design">
+                            <div class="position-relative">
+                                <field name="body_arch"
+                                       class="o_mail_body_mailing"
+                                       widget="mass_mailing_html"
+                                       options="{'inline_field': 'body_html', 'dynamic_placeholder': True, 'dynamic_placeholder_model_reference_field': 'mailing_model_real', 'filterTemplates': True}"/>
+                                <field name="body_html" invisible="1" required="body_arch"/>
+                            </div>
+                        </page>
+                        <page string="Generated HTML" name="generated_html">
+                            <field name="generated_source" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+/* Only the builder draft has no chatter and needs the full editing workspace.
+ * Leave the native email canvas/theme width and all other Odoo forms unchanged. */
+.o_form_view.o_system_email_builder_fullwidth .o_form_renderer,
+.o_form_view.o_system_email_builder_fullwidth .o_form_sheet_bg {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}

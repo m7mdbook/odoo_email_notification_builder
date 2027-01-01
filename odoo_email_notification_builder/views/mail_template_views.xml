@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="mail_template_form_native_builder_poc" model="ir.ui.view">
+        <field name="name">mail.template.form.native.builder.poc</field>
+        <field name="model">mail.template</field>
+        <field name="inherit_id" ref="mail.email_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box" groups="base.group_system">
+                    <field name="can_manage_design_drafts" invisible="1"/>
+                    <button name="action_open_native_builder" type="object" class="oe_stat_button"
+                            icon="fa-pencil-square-o"
+                            invisible="not id or not model_id or not can_manage_design_drafts or not can_write">
+                        <field name="builder_draft_count" widget="statinfo" string="Design Drafts"/>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

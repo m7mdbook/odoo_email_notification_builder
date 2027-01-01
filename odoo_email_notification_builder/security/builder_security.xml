@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="builder_draft_owner_rule" model="ir.rule">
+        <field name="name">Email design drafts: own records</field>
+        <field name="model_id" ref="model_email_template_builder_draft"/>
+        <field name="domain_force">[('owner_id', '=', user.id)]</field>
+    </record>
+    <record id="builder_version_owner_rule" model="ir.rule">
+        <field name="name">Email design history: own records</field>
+        <field name="model_id" ref="model_email_template_builder_version"/>
+        <field name="domain_force">[('owner_id', '=', user.id)]</field>
+    </record>
+</odoo>
