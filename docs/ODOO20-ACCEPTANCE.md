@@ -1,6 +1,6 @@
 # Odoo 20.0 compatibility and release acceptance
 
-**Target version:** 20.0.1.0.0. **Source baseline:** 19.0 commit `1faf8fa71405a04726e642b2e5f470fbd6ce7052`.
+**Target version:** 20.0.1.0.1. **Source baseline:** 19.0 commit `1faf8fa71405a04726e642b2e5f470fbd6ce7052`.
 **Status:** candidate; no live Odoo 20 database or Docker daemon is available in the authoring workspace. Do not publish as verified production-ready.
 
 ## Verified upstream API changes (source inspection)
@@ -18,6 +18,23 @@ Upstream refs:
 - https://github.com/odoo/odoo/blob/20.0/addons/mail/models/mail_render_mixin.py
 - https://github.com/odoo/odoo/blob/20.0/addons/mail/views/mail_template_views.xml
 
+## Installation hotfix (20.0.1.0.1)
+
+The Windows Odoo 20 build 20270101 reached module installation and raised
+`KeyError: 'ir.model.access'`. Odoo 20 merges access permissions and record
+restrictions in `ir.access`. The legacy ACL CSV and `ir.rule` XML are replaced
+by the native six-row `security/ir.access.csv`. The four group permissions
+retain their original CRUD sets; the two owner domains remain global
+restrictions (no group, AND-ed with permissions). History and preview remain
+read/create only. No core change, sudo workaround, or permission expansion.
+Added static assertions plus two Odoo regression tests; live installation
+and tests must be repeated on the Windows test database.
+
+Upstream references:
+- https://github.com/odoo/odoo/blob/20.0/odoo/addons/base/models/ir_access.py
+- https://github.com/odoo/odoo/blob/20.0/odoo/addons/base/security/ir.access.csv
+- https://github.com/odoo/odoo/blob/20.0/addons/mass_mailing/security/ir.access.csv
+
 ## Automated tests
 
 | Suite | Purpose | Status |
@@ -25,7 +42,7 @@ Upstream refs:
 | Standalone Python (15 tests) | Existing helper guards plus Odoo 20 field access mock | PASS locally |
 | Standalone Node (4 tests) | Registry isolation, no marketing fetch, native base setup, config | PASS locally (test doubles, not actual OWL) |
 | Release structural checks | Python, XML, CSV, manifest, source refs, assets and version metadata | PASS locally; automated workflow pending |
-| Odoo server TransactionCase (24 methods) | All prior tests plus exact snapshot/translation preservation, queue isolation, stale apply, history immutability | Not run on Odoo 20 here |
+| Odoo server TransactionCase (26 methods) | All prior tests plus exact snapshot/translation preservation, queue isolation, stale apply, history immutability, native access data and owner isolation | Not run on Odoo 20 here |
 | Odoo HOOT (3 cases) | Native gallery, selected built-in theme and saved inline HTML, native widget untouched, applied readonly | Not run on Odoo 20 here |
 | Actual mail delivery | SMTP test mailbox and client validation | Pending |
 

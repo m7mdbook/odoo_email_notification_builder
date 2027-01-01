@@ -2,7 +2,7 @@
 
 An open-source add-on by m7mdbook that brings Odoo's native visual Email Marketing designer to system email templates without replacing the transactional email sending engine.
 
-**Branch:** `20.0` · **Version:** `20.0.1.0.0` · **Status:** release candidate; Odoo 20 runtime acceptance is required before production or store publication.
+**Branch:** `20.0` · **Version:** `20.0.1.0.1` · **Status:** release candidate; Odoo 20 runtime acceptance is required before production or store publication.
 
 For Odoo 19, use the independent [19.0 branch](https://github.com/m7mdbook/odoo_email_notification_builder/tree/19.0). The technical module identifier remains `email_notification_builder`.
 

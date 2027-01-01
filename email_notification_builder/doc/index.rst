@@ -1,7 +1,7 @@
 Email Notification Builder
 ==========================
 
-Version 20.0.1.0.0 — Odoo 20 release candidate
+Version 20.0.1.0.1 — Odoo 20 release candidate
 -------------------------------------------
 
 This add-on exposes Odoo's built-in visual email designer for system email

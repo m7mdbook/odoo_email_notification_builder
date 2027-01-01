@@ -294,3 +294,46 @@ class TestNativeBuilder(TransactionCase):
         with self.assertRaises(AccessError):
             version.create({"draft_id": draft.id, "kind": "restore"})
         self.assertEqual(version.kind, "apply")
+
+    def test_20_access_records_preserve_permissions_and_global_restrictions(self):
+        expected = {
+            "access_email_template_native_builder_poc_system": ("email.template.native.builder.poc", "crud", True, False),
+            "access_builder_draft_system": ("email.template.builder.draft", "crud", True, False),
+            "access_builder_version_system": ("email.template.builder.version", "cr", True, False),
+            "access_builder_preview_system": ("email.template.builder.preview", "cr", True, False),
+            "builder_draft_owner_rule": ("email.template.builder.draft", "crud", False, True),
+            "builder_version_owner_rule": ("email.template.builder.version", "crud", False, True),
+        }
+        for xmlid, (model, operation, permission, restriction) in expected.items():
+            access = self.env.ref(f"email_notification_builder.{xmlid}")
+            self.assertEqual(access._name, "ir.access")
+            self.assertEqual(access.model_id.model, model)
+            self.assertEqual(access.operation, operation)
+            self.assertTrue(access.active)
+            self.assertEqual(
+                access.group_id,
+                self.env.ref("base.group_system") if permission else self.env["res.groups"],
+            )
+            if restriction:
+                self.assertEqual(access.domain, "[('owner_id', '=', user.id)]")
+            else:
+                self.assertFalse(access.domain)
+
+    def test_20_global_owner_restrictions_protect_direct_reads_and_searches(self):
+        draft = self._draft()
+        self._fill(draft)
+        draft.action_preview()
+        draft.action_apply()
+        version = draft.version_ids
+        other = new_test_user(
+            self.env, login="m20_other_owner",
+            groups="base.group_system,mass_mailing.group_mass_mailing_user,mail.group_mail_template_editor",
+        )
+        regular = new_test_user(self.env, login="m20_regular_read", groups="base.group_user")
+        for record in (draft, version):
+            self.assertTrue(record.with_user(self.editor).search([("id", "=", record.id)]))
+            self.assertFalse(record.with_user(other).search([("id", "=", record.id)]))
+            with self.assertRaises(AccessError):
+                record.with_user(other).read(["id", "owner_id"])
+            with self.assertRaises(AccessError):
+                record.with_user(regular).read(["id", "owner_id"])

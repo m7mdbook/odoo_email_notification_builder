@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_email_template_native_builder_poc_system,email.template.native.builder.poc system,email.template.native.builder.poc,base.group_system,crud,
+access_builder_draft_system,Email design draft,email.template.builder.draft,base.group_system,crud,
+access_builder_version_system,Email design history,email.template.builder.version,base.group_system,cr,
+access_builder_preview_system,Email design preview,email.template.builder.preview,base.group_system,cr,
+builder_draft_owner_rule,Email design drafts: own records,email.template.builder.draft,,crud,"[('owner_id', '=', user.id)]"
+builder_version_owner_rule,Email design history: own records,email.template.builder.version,,crud,"[('owner_id', '=', user.id)]"

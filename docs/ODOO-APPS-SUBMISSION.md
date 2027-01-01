@@ -4,7 +4,7 @@
 | --- | --- |
 | App name | Email Notification Builder |
 | Technical module | email_notification_builder |
-| Series / revision | 20.0 / 20.0.1.0.0 |
+| Series / revision | 20.0 / 20.0.1.0.1 |
 | Branch | 20.0 (separate from 19.0) |
 | Author | m7mdbook |
 | Website | https://www.m7mdbook.com |
