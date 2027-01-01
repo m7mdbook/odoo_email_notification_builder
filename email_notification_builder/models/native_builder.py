@@ -245,7 +245,7 @@ class NativeBuilderDraft(models.Model):
             "res_model": preview._name,
             "res_id": preview.id,
             "view_mode": "form",
-            "views": [(self.env.ref("odoo_email_notification_builder.builder_preview_form").id, "form")],
+            "views": [(self.env.ref("email_notification_builder.builder_preview_form").id, "form")],
             "target": "new",
         }
 
@@ -291,7 +291,7 @@ class NativeBuilderDraft(models.Model):
     def _form_action(self):
         return {"type": "ir.actions.act_window", "name": _("Native Email Builder"),
                 "res_model": self._name, "res_id": self.id, "view_mode": "form",
-                "views": [(self.env.ref("odoo_email_notification_builder.builder_draft_form").id, "form")],
+                "views": [(self.env.ref("email_notification_builder.builder_draft_form").id, "form")],
                 "target": "current"}
 
 

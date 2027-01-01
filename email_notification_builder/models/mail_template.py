@@ -39,7 +39,7 @@ class MailTemplate(models.Model):
         self.check_access("read")
         if not self.model_id:
             raise UserError(_("Choose a target model before opening the builder."))
-        view = self.env.ref("odoo_email_notification_builder.native_builder_poc_form")
+        view = self.env.ref("email_notification_builder.native_builder_poc_form")
         return {
             "type": "ir.actions.act_window",
             "name": _("Native Email Builder (PoC)"),
@@ -61,8 +61,8 @@ class MailTemplate(models.Model):
             "res_model": "email.template.builder.draft",
             "view_mode": "list,form",
             "views": [
-                (self.env.ref("odoo_email_notification_builder.builder_draft_list").id, "list"),
-                (self.env.ref("odoo_email_notification_builder.builder_draft_form").id, "form"),
+                (self.env.ref("email_notification_builder.builder_draft_list").id, "list"),
+                (self.env.ref("email_notification_builder.builder_draft_form").id, "form"),
             ],
             "domain": [("template_id", "=", self.id), ("owner_id", "=", self.env.uid)],
             "context": {"default_template_id": self.id},

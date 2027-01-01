@@ -1,7 +1,7 @@
 {
     "name": "Email Notification Builder",
     "summary": "Design system email templates with native drag-and-drop blocks, drafts, record previews and version history",
-    "version": "19.0.0.2.8",
+    "version": "19.0.0.2.9",
     "author": "m7mdbook",
     "website": "https://www.m7mdbook.com",
     "support": "m7mdbook@gmail.com",
@@ -18,8 +18,8 @@
     ],
     "assets": {
         "web.assets_backend": [
-            "odoo_email_notification_builder/static/src/js/system_email_html.js",
-            "odoo_email_notification_builder/static/src/css/native_builder.css",
+            "email_notification_builder/static/src/js/system_email_html.js",
+            "email_notification_builder/static/src/css/native_builder.css",
         ],
     },
     "installable": True,

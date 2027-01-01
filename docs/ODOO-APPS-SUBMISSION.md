@@ -5,9 +5,9 @@
 | Field | Value |
 | --- | --- |
 | App name | Email Notification Builder |
-| Technical module name | odoo_email_notification_builder |
+| Technical module name | email_notification_builder |
 | Odoo series | 19.0 |
-| Candidate version | 19.0.0.2.8 |
+| Candidate version | 19.0.0.2.9 |
 | Author | m7mdbook |
 | Website | https://www.m7mdbook.com |
 | Support/contact | m7mdbook@gmail.com |
@@ -16,7 +16,7 @@
 | Dependencies | mail, mass_mailing |
 | Price | Unset (would be free on Odoo Apps); final price/release decision pending |
 
-The technical name has been finalized before publication. The final repository is https://github.com/m7mdbook/odoo_email_notification_builder; the new module is a fresh-install identity, not a migration of the old development module. The full display name is 26 characters (one character above Odoo's 25-character naming recommendation); review the store scan and shorten the display name if requested.
+The technical name has been finalized before publication. The final repository is https://github.com/m7mdbook/odoo_email_notification_builder; the new module is a fresh-install identity, not a migration of either old development identity (`odoo_email_templates` or `odoo_email_notification_builder`). The full display name is 26 characters (one character above Odoo's 25-character naming recommendation); review the store scan and shorten the display name if requested.
 
 The store page is generated from the module manifest and `static/description/index.html`. Assets are stored under `static/description/`:
 

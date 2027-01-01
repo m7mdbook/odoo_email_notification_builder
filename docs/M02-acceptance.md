@@ -1,6 +1,6 @@
 # M02 — Native Editor Integration
 
-**Branch:** `main` · **Module:** 19.0.0.2.8 · **Status:** development candidate; native workflow and 15/15 Odoo runtime tests passed on 19.0.0.2.4; smart-button/deletion runtime suite remains pending; operator screenshots confirm the desktop full-width layout and Apply workflow.
+**Branch:** `main` · **Module:** 19.0.0.2.9 · **Status:** development candidate; native workflow and 15/15 Odoo runtime tests passed on 19.0.0.2.4; smart-button/deletion runtime suite remains pending; operator screenshots confirm the desktop full-width layout and Apply workflow.
 
 Independent open-source project maintained by m7mdbook. M01 demonstrated the actual Odoo 19 Email Marketing editor and QWeb placeholder generation in an isolated draft on Windows Community. The M01 baseline remains separate.
 
@@ -98,6 +98,10 @@ Added vendor metadata, a store description and image assets using the operator's
 ## M02.8 pre-release technical rename
 
 The owner confirmed that there are no installed copies to preserve. The final module directory and technical identifier are `odoo_email_notification_builder`. All current module-qualified XML IDs, backend asset paths, standalone tests and storefront metadata use the new identifier. The sale and application models, behavior, security, original email delivery engine and previously declared license are unchanged. The previous repository and the historical M01/M02 runtime evidence retain their original identity. The current candidate is transferred to the new repository, from the previous source commit [724a10f](https://github.com/m7mdbook/odoo_email_templates/commit/724a10f2495c0bc68beb46570a0becaf3f29d041), without changing the old repository. The 15/15 standalone helper tests pass, including the final module identity check. The new identifier requires a fresh Odoo installation test; it is not a migration for an existing database with the earlier development module.
+
+## M02.9 final technical name
+
+The module directory and technical identifier are now `email_notification_builder` (without the repository-name prefix). The GitHub repository remains `m7mdbook/odoo_email_notification_builder`; its public app name remains Email Notification Builder. Updated the manifest asset paths, qualified XML IDs, standalone tests, and store description. No model behavior, license, dependencies, pricing or delivery engine changed. All 15 standalone regression tests pass. Fresh Odoo installation and runtime acceptance are still required. Do not install the new module beside either earlier development identity on the same database.
 
 ## Known limitations
 

@@ -6,7 +6,7 @@ import unittest
 from xml.etree import ElementTree as ET
 from types import SimpleNamespace
 
-path = Path(__file__).resolve().parents[1] / "odoo_email_notification_builder/models/builder_utils.py"
+path = Path(__file__).resolve().parents[1] / "email_notification_builder/models/builder_utils.py"
 spec = importlib.util.spec_from_file_location("builder_utils", path)
 bu = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bu)
@@ -119,7 +119,7 @@ class TestBuilderUtils(unittest.TestCase):
         self.assertIn("o_mass_mailing_mailing_form", draft.get("class", "").split())
         self.assertNotIn(scope, preview.get("class", "").split())
         self.assertIsNone(draft.find(".//chatter"))
-        asset = "odoo_email_notification_builder/static/src/css/native_builder.css"
+        asset = "email_notification_builder/static/src/css/native_builder.css"
         manifest = ast.literal_eval((module / "__manifest__.py").read_text(encoding="utf-8"))
         self.assertIn(asset, manifest["assets"]["web.assets_backend"])
         css = (module.parent / asset).read_text(encoding="utf-8")
@@ -129,7 +129,7 @@ class TestBuilderUtils(unittest.TestCase):
 
     def test_final_module_identity(self):
         module = path.parents[1]
-        self.assertEqual(module.name, "odoo_email_notification_builder")
+        self.assertEqual(module.name, "email_notification_builder")
         manifest = ast.literal_eval((module / "__manifest__.py").read_text(encoding="utf-8"))
         for bundle in manifest.get("assets", {}).values():
             for asset in bundle:
@@ -146,7 +146,7 @@ class TestBuilderUtils(unittest.TestCase):
                         and isinstance(call.args[0], ast.Constant)
                         and isinstance(call.args[0].value, str)):
                     prefix, sep, xmlid = call.args[0].value.partition(".")
-                    if sep and prefix.startswith("odoo_email_"):
+                    if sep and (prefix == module.name or prefix.startswith("odoo_email_") or xmlid in ids):
                         self.assertEqual(prefix, module.name)
                         self.assertIn(xmlid, ids)
 

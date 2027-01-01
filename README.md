@@ -4,11 +4,11 @@
 
 An open-source add-on by m7mdbook that reuses Odoo's native Email Marketing designer for system email templates without replacing Odoo's transactional email engine.
 
-**Branch:** `main` · **Version:** `19.0.0.2.8` · Development candidate.
+**Branch:** `main` · **Version:** `19.0.0.2.9` · Development candidate.
 
 ### Odoo Apps listing
 
-The planned store name is **Email Notification Builder**. The English description, original icon, cover and actual demonstration screenshots are in [static/description](odoo_email_notification_builder/static/description/). See [Odoo Apps submission](docs/ODOO-APPS-SUBMISSION.md) for the publishing checklist and current status.
+The planned store name is **Email Notification Builder**. The English description, original icon, cover and actual demonstration screenshots are in [static/description](email_notification_builder/static/description/). See [Odoo Apps submission](docs/ODOO-APPS-SUBMISSION.md) for the publishing checklist and current status.
 
 Developer: m7mdbook · [Website](https://www.m7mdbook.com) · [LinkedIn](https://www.linkedin.com/in/m7mdbook/) · [Email](mailto:m7mdbook@gmail.com).
 
@@ -25,9 +25,9 @@ Settings → Technical → Email Templates → choose a template:
 
 ### Install / upgrade
 
-The technical name was changed before public release to `odoo_email_notification_builder`. The previous `odoo_email_templates` development identity is not an in-place upgrade path; use a fresh test database or back up and uninstall the previous test module before installing this one. The final repository is [m7mdbook/odoo_email_notification_builder](https://github.com/m7mdbook/odoo_email_notification_builder). The earlier [odoo_email_templates](https://github.com/m7mdbook/odoo_email_templates) repository remains untouched as development history.
+The technical name was changed before public release to `email_notification_builder`. The previous `odoo_email_templates` and `odoo_email_notification_builder` development identities are not in-place upgrade paths; use a fresh test database or back up and uninstall the previous test module before installing this one. The final repository is [m7mdbook/odoo_email_notification_builder](https://github.com/m7mdbook/odoo_email_notification_builder). The earlier [odoo_email_templates](https://github.com/m7mdbook/odoo_email_templates) repository remains untouched as development history.
 
-On a disposable Odoo 19 Community database or an Odoo.sh development branch, add this repository's root to addons_path, restart Odoo, update the Apps List, then install technical module `odoo_email_notification_builder`. The testing administrator needs Settings, Email Marketing User and Mail Template Editor privileges. Refresh browser assets after upgrading.
+On a disposable Odoo 19 Community database or an Odoo.sh development branch, add this repository's root to addons_path, restart Odoo, update the Apps List, then install technical module `email_notification_builder`. The testing administrator needs Settings, Email Marketing User and Mail Template Editor privileges. Refresh browser assets after upgrading.
 
 No standalone editor, core modifications or global widget patches. This milestone is deliberately base-language-only and blocks complex QWeb or missing original fields. Marketing-only links/visibility rules must be removed before applying. The original sending engine remains unchanged.
 
